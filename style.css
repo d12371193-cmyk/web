@@ -1,0 +1,128 @@
+/* --- 基本樣式 --- */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: #333;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+/* --- 導覽列 --- */
+nav {
+    background-color: #f8f8f8;
+    padding: 1rem 0;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+}
+
+nav a {
+    margin: 0 20px;
+    text-decoration: none;
+    color: #444;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+nav a:hover {
+    color: #8F9D7D;
+}
+
+/* --- 版型元素 --- */
+
+/* 綠色區塊 (來自您圖片的顏色) */
+.placeholder-block {
+    background-color: #8F9D7D;
+    /* 設定最小高度，確保區塊可見 */
+    min-height: 150px; 
+}
+
+/* 佔位文字樣式 */
+.placeholder-text h3 {
+    color: #5a664e; /* 圖片中的標題顏色 */
+    font-weight: 500;
+    font-size: 1.5rem;
+    margin-top: 0;
+}
+
+.placeholder-text p {
+    font-size: 0.95rem;
+    color: #777;
+    line-height: 1.6;
+}
+
+/* --- 佈局 (使用 Flexbox) --- */
+.layout {
+    display: flex;
+    flex-wrap: wrap; /* 允許換行 */
+    gap: 30px; /* 區塊之間的間距 */
+   align-items: center; /* *** 關鍵修改：垂直置中對齊 *** */
+}
+
+/* 欄位寬度 */
+.col-1 { flex: 1; } /* 佔 1 等分 */
+.col-2 { flex: 2; } /* 佔 2 等分 */
+.col-3 { flex: 3; } /* 佔 3 等分 */
+.full-width { width: 100%; }
+
+/* 區塊高度 (用於範例) */
+.min-h-100 { min-height: 100px; }
+.min-h-200 { min-height: 200px; }
+.min-h-300 { min-height: 300px; }
+.min-h-400 { min-height: 400px; }
+.min-h-500 { min-height: 500px; }
+
+/* 頂部橫幅 (用於頁面5) */
+.layout-header-bar {
+    width: 100%;
+    min-height: 80px;
+    margin-bottom: 30px;
+}
+
+/* --- 讓圖片填滿版型區塊 --- */
+.img-fill {
+    /* 關鍵：讓圖片填滿空間，多餘部分裁切，但不變形 */
+    object-fit: cover;
+    
+    /* 確保圖片寬度 100% 填滿欄位 */
+    width: 100%;
+    
+    /* 高度會自動繼承 HTML 上的 .min-h-XXX 樣式 */
+}
+
+/* --- YouTube 響應式影片比例容器 --- */
+.video-responsive {
+    /* 1. 設置相對定位，供內部的 iframe 使用絕對定位 */
+    position: relative; 
+
+    /* 2. 透過 padding-bottom 技巧設定比例 (9 / 16 = 0.5625 = 56.25%) */
+    padding-bottom: 56.25%; 
+
+    /* 3. 確保容器高度為 0，讓 padding 決定高度 */
+    height: 0;
+
+    /* 4. 確保不會有溢出 */
+    overflow: hidden; 
+}
+
+/* --- 內嵌的 iframe 樣式 --- */
+.video-responsive iframe {
+    /* 絕對定位填滿父容器 */
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    /* 確保 iframe 寬高 100% 填滿比例容器 */
+    width: 100%;
+    height: 100%;
+}
+
+/* --- 讓說明文字置中 --- */
+.placeholder-text {
+    text-align: center; /* 關鍵：設定區塊內的文字置中對齊 */
+}
